@@ -38,22 +38,45 @@
 ### 4. API Verification Guard
 - **API Settings Config**: Allows toggling strict OAuth validation, domain checks (blocking non-academic signups like Gmail), and API rate-limiting.
 - **Multi-Model REST Penetration Simulator**: Runs custom attack vectors (IDOR/BOLA, DDoS signup loops, SQL Evasion Injection) displaying raw HTTP header payloads and server response logs.
+- **API Keys & Secrets Exposure Auditor**: Scrapes project configurations for hardcoded developer credentials (like connection strings and payment keys) and supports rotating/vaulting them.
+
+### 5. Security AI Advisor (Gemini Integration)
+- **Zero-Trust AI Agent**: Real-time context injection feeds your active BVI score, gateway MFA status, database isolation settings, and exposed code secrets as a system prompt to the Gemini model.
+- **Advisory Terminal Console**: Monospace chat panel allowing security engineers to ask questions about current risks, zero-trust patterns, or details of historical cyber breaches.
+- **Key Privacy Protection**: Saves your Gemini API Key in the browser's `localStorage` directly (never stored on any server or pushed to repositories).
 
 ---
 
 ## 💻 Local Setup & Development
 
-To run the dashboard locally, make sure you have [Node.js](https://nodejs.org/) installed, then execute:
+To run the dashboard locally:
 
 ```bash
-# Clone the repository (if downloaded from GitHub)
-cd cybershield-hub
-
 # Install dependencies
 npm install
 
 # Run the local development server
 npm run dev
+
+# Compile TypeScript and build production bundle
+npm run build
 ```
 
-The application will launch on your local host (usually `http://localhost:5173`).
+---
+
+## 🚀 Public Deployments
+
+### Static Public URL
+The application is hosted independently on the cloud at:  
+**[https://cybershield-preview-2026.surge.sh](https://cybershield-preview-2026.surge.sh)**
+
+### GitHub Pages Publishing
+To deploy this project to your own GitHub Pages branch:
+```bash
+# Clear any Git branch deployment cache conflicts
+npx gh-pages-clean
+
+# Build and push to origin/gh-pages
+npm run deploy
+```
+

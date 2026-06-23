@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Shield, AlertTriangle, ShieldCheck, Server, Database, Link as LinkIcon, Cpu } from 'lucide-react';
+import { Shield, AlertTriangle, ShieldCheck, Server, Database, Link as LinkIcon, Cpu, Bot } from 'lucide-react';
 import { ExecutiveOverview } from './components/ExecutiveOverview';
 import { IdentityAuditor } from './components/IdentityAuditor';
 import { CloudGuardian } from './components/CloudGuardian';
 import { ApiGuard } from './components/ApiGuard';
+import { SecurityAdvisor } from './components/SecurityAdvisor';
 
 interface Endpoint {
   id: string;
@@ -278,6 +279,18 @@ function App() {
                 <LinkIcon className="w-4.5 h-4.5" />
                 API Verification Guard
               </button>
+
+              <button
+                onClick={() => { setActiveTab('advisor'); }}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all ${
+                  activeTab === 'advisor'
+                    ? 'bg-slate-900 border-l-4 border-sky-500 text-sky-400 font-bold'
+                    : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200'
+                }`}
+              >
+                <Bot className="w-4.5 h-4.5" />
+                Security AI Advisor
+              </button>
             </nav>
           </div>
 
@@ -354,6 +367,16 @@ function App() {
               onChangeConfig={handleApiChange}
               secrets={secrets}
               onMigrateSecrets={handleMigrateSecrets}
+            />
+          )}
+
+          {activeTab === 'advisor' && (
+            <SecurityAdvisor
+              endpoints={endpoints}
+              nodes={nodes}
+              apiConfig={apiConfig}
+              secrets={secrets}
+              bviScore={bviScore}
             />
           )}
         </main>
